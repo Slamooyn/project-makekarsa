@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
+const prototypeUrl = 'https://www.figma.com/proto/vmSR16ZVqvIfolXNp45ftL/MakeKarsa---Hi-Fi-Prototype?node-id=691-10494&t=Pk7Q7VFKLth03HZM-1&scaling=scale-down&content-scaling=fixed&page-id=691%3A10302&starting-point-node-id=717%3A11693&show-proto-sidebar=1';
+
 const productScreens = [
   { title: 'Simpan ide dan referensi', image: 'idea', description: 'Simpan judul, catatan, dan referensi dalam satu ide. Saat siap kembali, semua bahan sudah ada di tempatnya.' },
   { title: 'Atur jadwal produksi', image: 'plan', description: 'Rencanakan kapan produksi berjalan. Buka kembali ide untuk melihat agenda dan pengingatnya.' },
@@ -45,7 +47,7 @@ function Header() {
     <div className="wrap nav-row">
       <Logo light />
       <div className="nav-actions">
-        <a className="button button-light nav-cta" href="#demo">Coba demo <span className="button-arrow" aria-hidden="true">↗</span></a>
+        <a className="button button-light nav-cta" href={prototypeUrl}>Coba demo <span className="button-arrow" aria-hidden="true">↗</span></a>
         <details className="site-menu" ref={menu} onKeyDown={event => {
           if (event.key === 'Escape' && menu.current.open) {
             menu.current.open = false;
@@ -107,7 +109,7 @@ function App() {
             <h1 id="hero-title">Ide tertata.<br /><em>Konten terbit.</em></h1>
             <p className="hero-description">Simpan ide, atur jadwal produksi di sela kuliah, dan pantau progres konten di satu tempat.</p>
             <div className="hero-actions">
-              <a className="button button-light" href="#demo">Coba demo interaktif <span className="button-arrow" aria-hidden="true">↗</span></a>
+              <a className="button button-light" href={prototypeUrl}>Coba demo interaktif <span className="button-arrow" aria-hidden="true">↗</span></a>
               <a className="button button-outline" href="#fitur">Jelajahi fitur</a>
             </div>
           </div>
@@ -117,7 +119,7 @@ function App() {
               <Phone file="plan" alt="Layar jadwal produksi dengan agenda riset lokasi, shooting, dan editing" highPriority />
               <span className="showcase-arrow" aria-hidden="true">↗</span>
             </a>
-            <a className="showcase-primary showcase-link" href="#demo" aria-label="Buka demo MakeKarsa">
+            <a className="showcase-primary showcase-link" href={prototypeUrl} aria-label="Buka demo MakeKarsa">
               <Phone file="home" alt="Beranda MakeKarsa dengan pekerjaan terdekat, agenda, dan konten aktif" highPriority />
               <span className="showcase-arrow" aria-hidden="true">↗</span>
             </a>
@@ -172,7 +174,7 @@ function App() {
             <h2 id="demo-title">Bawa satu ide<br /><em>sampai terbit.</em></h2>
             <p>Pakai ide contoh atau idemu sendiri. Coba atur jadwal, centang checklist, dan catat publikasi.</p>
             <p className="demo-note">Jadwal dan publikasi disimulasikan.</p>
-            <a className="button button-outline demo-prototype" href="https://www.figma.com/proto/vmSR16ZVqvIfolXNp45ftL/MakeKarsa-Hi-Fi-Prototype?node-id=691-10303&t=QkeJ1I1qNshGlilb-0&scaling=scale-down&content-scaling=fixed&page-id=691%3A10302&starting-point-node-id=717%3A11693&show-proto-sidebar=1&fuid=1437027362925340727" target="_blank" rel="noopener noreferrer">
+            <a className="button button-outline demo-prototype" href={prototypeUrl} target="_blank" rel="noopener noreferrer">
               Buka prototype di Figma <span className="button-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
@@ -192,7 +194,7 @@ function App() {
           <h2 id="finale-title">Mulai dari <em>satu ide.</em></h2>
           <p>Coba alurnya dengan konten yang ingin kamu buat berikutnya.</p>
         </div>
-        <a className="button button-light" href="#demo">Coba demo MakeKarsa <span className="button-arrow" aria-hidden="true">↗</span></a>
+        <a className="button button-light" href={prototypeUrl}>Coba demo MakeKarsa <span className="button-arrow" aria-hidden="true">↗</span></a>
       </section>
     </main>
     <footer className="site-footer">
