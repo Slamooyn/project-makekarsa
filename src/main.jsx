@@ -46,6 +46,7 @@ function Header() {
   return <header className="site-header">
     <div className="wrap nav-row">
       <Logo light />
+      <nav className="desktop-nav" aria-label="Bagian halaman"><a href="#tentang">Cerita</a><a href="#fitur">Fitur</a><a href="#demo">Simulasi</a><a href="#faq">FAQ</a></nav>
       <div className="nav-actions">
         <a className="button button-light nav-cta" href={prototypeUrl}>Coba demo <span className="button-arrow" aria-hidden="true">↗</span></a>
         <details className="site-menu" ref={menu} onKeyDown={event => {
@@ -66,12 +67,43 @@ function Header() {
   </header>;
 }
 
-const streaks = Array.from({ length: 42 }, (_, index) => ({
-  left: ((index * 37 + 17) % 101) + '%',
-  top: ((index * 61 + 7) % 99) + '%',
-  width: (12 + (index * 13) % 35) + 'px',
-  '--streak-angle': ((index * 19) % 47 - 23) + 'deg',
-}));
+const scenes = [
+  { label: 'Ide', title: 'Mulai dari satu referensi.', detail: 'Simpan bahan untuk vlog kampus.', screen: null },
+  { label: 'Jadwal', title: 'Cari waktu di sela kuliah.', detail: 'Tentukan kapan mau shooting.', screen: 'plan' },
+  { label: 'Checklist', title: 'Lanjut dari langkah terakhir.', detail: 'Cek apa yang sudah selesai.', screen: 'steps' },
+];
+
+function HeroPreview() {
+  const [index, select] = useState(0);
+  const scene = scenes[index];
+  return <figure className={'studio-preview scene-' + index}>
+    <div key={scene.label} className="studio-scene">
+      {scene.screen
+        ? <div className="studio-device"><Phone file={scene.screen} alt={'Layar ' + scene.label + ' MakeKarsa'} /></div>
+        : <img className="studio-photo" src="./media/creator.webp" width="1050" height="1050" fetchPriority="high" alt="Kreator mahasiswa melihat referensi video di ponsel" />}
+    </div>
+    <div className="scene-selector" role="group" aria-label="Pilih tahap pembuatan konten">
+      {scenes.map((item, i) => <button key={item.label} type="button" aria-pressed={index === i} onClick={() => select(i)}>{item.label}</button>)}
+    </div>
+    <figcaption className="studio-caption">
+      <div aria-live="polite"><strong>{scene.title}</strong><span>{scene.detail}</span></div>
+      <button type="button" onClick={() => select((index + 1) % scenes.length)} aria-label="Lihat tahap berikutnya">→</button>
+    </figcaption>
+  </figure>;
+}
+
+function SchedulePreview() {
+  const [tomorrow, setTomorrow] = useState(false);
+  const day = tomorrow ? 'Besok' : 'Hari ini';
+  return <div className="schedule-board" data-reveal>
+    <div className="schedule-heading"><span>Kalender produksi</span><small>Simulasi</small></div>
+    <div aria-live="polite"><div className="schedule-entry" key={day}>
+      <div className="schedule-date"><span>{day}</span><b>16.00</b></div>
+      <div><strong>Shooting vlog kampus</strong><small>Pengingat · {day.toLowerCase()}, 15.45 WIB</small></div>
+    </div></div>
+    <button type="button" className="schedule-change" onClick={() => setTomorrow(!tomorrow)}>{tomorrow ? 'Kembalikan ke hari ini' : 'Geser shooting ke besok'} <span aria-hidden="true">↗</span></button>
+  </div>;
+}
 
 function App() {
   const [selectedScreen, setSelectedScreen] = useState(0);
@@ -101,29 +133,17 @@ function App() {
     <Header />
     <main id="konten" tabIndex={-1} ref={main}>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-streaks" aria-hidden="true">
-          {streaks.map((style, index) => <i key={index} style={style} />)}
-        </div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1 id="hero-title">Ide tertata.<br /><em>Konten terbit.</em></h1>
-            <p className="hero-description">Simpan ide, atur jadwal produksi di sela kuliah, dan pantau progres konten di satu tempat.</p>
+            <p className="hero-kicker"><span aria-hidden="true">✳</span> Ruang kerja kreator mahasiswa</p>
+            <h1 id="hero-title">Dari ide<br />jadi <em>karya.</em></h1>
+            <p className="hero-description">Dari referensi yang kamu simpan sampai vlog yang akhirnya tayang. Atur ide, jadwal, dan produksi di sela kuliah.</p>
             <div className="hero-actions">
               <a className="button button-light" href={prototypeUrl}>Coba demo interaktif <span className="button-arrow" aria-hidden="true">↗</span></a>
               <a className="button button-outline" href="#fitur">Jelajahi fitur</a>
             </div>
           </div>
-          <figure className="hero-showcase">
-            <div className="orbit" aria-hidden="true" />
-            <a className="showcase-secondary showcase-link" href="#fitur" aria-label="Lihat fitur jadwal produksi" onClick={() => setSelectedScreen(1)}>
-              <Phone file="plan" alt="Layar jadwal produksi dengan agenda riset lokasi, shooting, dan editing" highPriority />
-              <span className="showcase-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a className="showcase-primary showcase-link" href={prototypeUrl} aria-label="Buka demo MakeKarsa">
-              <Phone file="home" alt="Beranda MakeKarsa dengan pekerjaan terdekat, agenda, dan konten aktif" highPriority />
-              <span className="showcase-arrow" aria-hidden="true">↗</span>
-            </a>
-          </figure>
+          <HeroPreview />
         </div>
       </section>
 
@@ -132,9 +152,7 @@ function App() {
           <h2 id="story-title">Jadwal kuliah berubah.<br /><em>Konten tetap jalan.</em></h2>
           <p>Referensi vlog ada di TikTok, footage di galeri, dan jadwal shooting harus pindah karena tugas kelompok. Dengan MakeKarsa, kamu bisa buka kembali ide yang sama untuk melihat bahan, jadwal terbaru, dan pekerjaan yang tersisa.</p>
         </div>
-        <figure className="story-picture" data-reveal>
-          <img src="./media/creator.webp" width="1050" height="1050" alt="Ilustrasi kreator mahasiswa menyimpan referensi video di ponsel" loading="lazy" />
-        </figure>
+        <SchedulePreview />
       </section>
 
       <section className="features" id="fitur" aria-labelledby="feature-title">
